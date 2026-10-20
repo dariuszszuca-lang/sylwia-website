@@ -605,11 +605,14 @@ export default function Home() {
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {posts.slice(0, 1).map((p) => (
+              {posts.slice(0, 3).map((p) => (
                 <BlogCard key={p.slug} post={p} />
               ))}
-              <BlogCardSoon label="Następny artykuł w przygotowaniu" />
-              <BlogCardSoon label="Kolejny temat z rynku off-market" />
+              {["Następny artykuł w przygotowaniu", "Kolejny temat z rynku off-market"]
+                .slice(0, Math.max(0, 3 - posts.length))
+                .map((label) => (
+                  <BlogCardSoon key={label} label={label} />
+                ))}
             </div>
 
             <div className="mt-8 sm:hidden">
