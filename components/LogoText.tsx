@@ -10,7 +10,7 @@ type Props = {
 
 /**
  * Logo: ● Sylwia Wróblewska
- *        pośrednik · inwestor · trener
+ *        pośrednik · inwestor · mentor
  */
 export function LogoText({ showRoles = true, compact = false, className = "" }: Props) {
   return (
@@ -24,7 +24,7 @@ export function LogoText({ showRoles = true, compact = false, className = "" }: 
       </span>
       {showRoles ? (
         <span className="logo-roles" aria-hidden>
-          pośrednik · inwestor · trener
+          pośrednik · inwestor · mentor
         </span>
       ) : null}
     </span>

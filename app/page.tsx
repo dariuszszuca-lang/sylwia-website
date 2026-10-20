@@ -49,7 +49,7 @@ const jsonLd = {
       "@type": "Person",
       "@id": "https://sylwiawroblewska.pl/#person",
       name: "Sylwia Paulina Wróblewska",
-      jobTitle: "Pośredniczka nieruchomości, inwestorka, trenerka",
+      jobTitle: "Pośredniczka nieruchomości, inwestorka, mentorka",
       description:
         "Sylwia Wróblewska, pośrednik nieruchomości, przedsiębiorca, inwestor. Właścicielka biura Dom Hunter w Gdańsku. Założycielka Nieruchomości Spod Lady (2 000 agentów w 8 regionach Polski). Laureatka nagrody Pionier Etycznego Rynku Nieruchomości Off Market 2025, Businesswoman & Life.",
       image: "https://sylwiawroblewska.pl/images/sylwia-wroblewska.jpg",
