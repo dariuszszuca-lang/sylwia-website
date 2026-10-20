@@ -1,8 +1,5 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-
-const BOOKING_URL = process.env.NEXT_PUBLIC_GCAL_BOOKING_URL ?? "";
+export const SHOP_URL =
+  "https://nieruchomoscispodlady.pl/produkt/konsultacja-sylwia-wroblewska/";
 const FALLBACK_EMAIL = "sylwia@nieruchomoscispodlady.pl";
 const FALLBACK_PHONE = "+48571309209";
 
@@ -14,27 +11,12 @@ const SCOPE = [
 ];
 
 const STEPS = [
-  { n: "01", text: "Wybierasz dogodny termin w kalendarzu" },
-  { n: "02", text: "Otrzymujesz potwierdzenie i krótki brief mailowo" },
-  { n: "03", text: "60 minut konkretu — strategia, decyzje, plan działań" },
+  { n: "01", text: "Kupujesz konsultację w sklepie Nieruchomości Spod Lady" },
+  { n: "02", text: "Po zakupie wybierasz termin, ja potwierdzam go mailowo" },
+  { n: "03", text: "45 minut konkretu: strategia, decyzje, plan działań" },
 ];
 
-type Status = "idle" | "loading" | "ready" | "error";
-
 export function BookingWidget() {
-  const iframeRef = useRef<HTMLIFrameElement | null>(null);
-  const [status, setStatus] = useState<Status>(BOOKING_URL ? "loading" : "idle");
-
-  useEffect(() => {
-    if (!BOOKING_URL) return;
-
-    const timer = window.setTimeout(() => {
-      setStatus((s) => (s === "loading" ? "error" : s));
-    }, 12_000);
-
-    return () => window.clearTimeout(timer);
-  }, []);
-
   return (
     <div
       id="konsultacja"
@@ -46,7 +28,7 @@ export function BookingWidget() {
           <span className="kicker">Konsultacja 1:1</span>
 
           <h2 className="display-tight mt-5 text-4xl font-medium leading-[0.98] text-foreground sm:text-5xl">
-            Godzina konsultacji, która wskazuje kierunek dalszych działań.
+            45 minut, które wskazują kierunek dalszych działań.
           </h2>
 
           <p className="mt-6 max-w-md text-[0.95rem] leading-7 text-muted">
@@ -60,7 +42,7 @@ export function BookingWidget() {
             <span className="kicker !text-fuchsia-700">Cena</span>
             <span className="h-4 w-px bg-border-strong" aria-hidden />
             <span className="text-sm font-semibold text-foreground">
-              300 zł <span className="text-muted font-normal">/ 60 min</span>
+              300 zł <span className="text-muted font-normal">/ 45 min</span>
             </span>
           </div>
 
@@ -81,51 +63,14 @@ export function BookingWidget() {
           </div>
         </div>
 
-        {/* Prawa kolumna — kalendarz */}
+        {/* Prawa kolumna: zakup w sklepie NSL */}
         <div className="relative">
           <div className="glass-strong rounded-[2rem] overflow-hidden">
-            {BOOKING_URL ? (
-              <div className="relative">
-                {/* Loading state */}
-                {status === "loading" && (
-                  <div className="absolute inset-0 z-10 flex items-center justify-center bg-background-soft/80 backdrop-blur">
-                    <div className="flex items-center gap-3 text-sm text-muted">
-                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-fuchsia-500 border-t-transparent" />
-                      <span>Ładowanie kalendarza Google…</span>
-                    </div>
-                  </div>
-                )}
-
-                {/* Error fallback */}
-                {status === "error" && (
-                  <div className="p-8 text-center">
-                    <p className="text-sm font-semibold text-foreground">
-                      Kalendarz nie odpowiada
-                    </p>
-                    <p className="mt-2 text-sm text-muted">
-                      Napisz lub zadzwoń bezpośrednio — odezwę się tego samego dnia.
-                    </p>
-                    <ContactButtons />
-                  </div>
-                )}
-
-                <iframe
-                  ref={iframeRef}
-                  src={BOOKING_URL}
-                  title="Rezerwacja konsultacji 1:1 — Sylwia Wróblewska"
-                  loading="lazy"
-                  onLoad={() => setStatus("ready")}
-                  className="block h-[640px] w-full border-0 bg-white"
-                  style={{ colorScheme: "light" }}
-                />
-              </div>
-            ) : (
-              <FallbackBookingPanel />
-            )}
+            <BuyPanel />
           </div>
 
           <p className="mt-4 px-2 text-xs text-muted-soft">
-            Płatność po potwierdzeniu terminu, przelewem lub Stripe link.
+            Płatność online w sklepie Nieruchomości Spod Lady.
             Spotkanie online (Google Meet) lub stacjonarnie w Trójmieście.
           </p>
         </div>
@@ -152,51 +97,47 @@ export function BookingWidget() {
   );
 }
 
-function ContactButtons() {
-  const subject = encodeURIComponent("Konsultacja 1:1 — 300 zł / 60 min");
-  const body = encodeURIComponent(
-    "Dzień dobry,\n\nchcę umówić konsultację 1:1.\nProponowane terminy: \n\nProszę o potwierdzenie i link do spotkania.\n\nPozdrawiam,\n",
-  );
+function BuyPanel() {
+  const subject = encodeURIComponent("Konsultacja 1:1, pytanie przed zakupem");
 
-  return (
-    <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-      <a href={`mailto:${FALLBACK_EMAIL}?subject=${subject}&body=${body}`} className="btn-primary">
-        Napisz e-mail
-      </a>
-      <a href={`tel:${FALLBACK_PHONE}`} className="btn-secondary">
-        Zadzwoń · 571 309 209
-      </a>
-    </div>
-  );
-}
-
-function FallbackBookingPanel() {
   return (
     <div className="p-8 sm:p-10">
       <span className="kicker">Rezerwacja</span>
       <h3 className="display mt-4 text-2xl font-medium text-foreground sm:text-3xl">
-        Wybierz formę kontaktu i umów termin.
+        Kup konsultację i wybierz termin.
       </h3>
       <p className="mt-4 max-w-md text-sm leading-7 text-muted">
-        Bezpośrednia rezerwacja przez Google Calendar zostanie podpięta wkrótce.
-        Na ten moment najszybsza droga to e-mail lub telefon — odezwę się tego
-        samego dnia roboczego.
+        Płacisz w sklepie Nieruchomości Spod Lady. Zaraz po zakupie dostajesz
+        wiadomość, w której wybierasz termin rozmowy.
       </p>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-2">
         <div className="rounded-2xl border border-border bg-background-soft/70 p-5">
           <p className="kicker">Konsultacja</p>
-          <p className="mt-3 text-sm font-semibold text-foreground">300 zł / 60 min</p>
+          <p className="mt-3 text-sm font-semibold text-foreground">300 zł / 45 min</p>
           <p className="mt-1 text-xs text-muted">Online lub Trójmiasto</p>
         </div>
         <div className="rounded-2xl border border-border bg-background-soft/70 p-5">
-          <p className="kicker">Odpowiedź</p>
-          <p className="mt-3 text-sm font-semibold text-foreground">Tego samego dnia</p>
-          <p className="mt-1 text-xs text-muted">Pon–Pt, 9:00–17:00</p>
+          <p className="kicker">Termin</p>
+          <p className="mt-3 text-sm font-semibold text-foreground">Wybierasz po zakupie</p>
+          <p className="mt-1 text-xs text-muted">Potwierdzam tego samego dnia</p>
         </div>
       </div>
 
-      <ContactButtons />
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={SHOP_URL} className="btn-primary">
+          Kup konsultację · 300 zł
+        </a>
+        <a href={`mailto:${FALLBACK_EMAIL}?subject=${subject}`} className="btn-secondary">
+          Mam pytanie
+        </a>
+      </div>
+      <p className="mt-4 text-xs text-muted-soft">
+        Wolisz zadzwonić?{" "}
+        <a href={`tel:${FALLBACK_PHONE}`} className="hover:text-fuchsia-700">
+          571 309 209
+        </a>
+      </p>
     </div>
   );
 }

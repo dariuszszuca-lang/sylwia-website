@@ -11,6 +11,7 @@ const NAV = [
   { href: "/biuro", id: "biuro", label: "Dom Hunter" },
   { href: "/szkolenia", id: "szkolenia", label: "Szkolenia" },
   { href: "/blog", id: "blog", label: "Blog" },
+  { href: "/kontakt", id: "kontakt", label: "Kontakt" },
 ];
 
 export function SiteHeader() {
@@ -74,8 +75,8 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <Link href="/kontakt" className="btn-luxe hidden md:inline-flex">
-            Kontakt
+          <Link href="/konsultacje" className="btn-luxe hidden md:inline-flex">
+            Umów konsultację
           </Link>
 
           <button
@@ -118,11 +119,11 @@ export function SiteHeader() {
               );
             })}
             <Link
-              href="/kontakt"
+              href="/konsultacje"
               onClick={() => setMenuOpen(false)}
               className="btn-luxe inline-flex mobile-nav-cta"
             >
-              Kontakt
+              Umów konsultację
             </Link>
           </nav>
         </div>

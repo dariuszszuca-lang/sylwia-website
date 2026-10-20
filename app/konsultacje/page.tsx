@@ -6,7 +6,7 @@ import { LogoText } from "@/components/LogoText";
 export const metadata = {
   title: "Konsultacje 1:1 · Sylwia Wróblewska",
   description:
-    "Godzinna konsultacja strategiczna z Sylwią Wróblewską — dla pośredników, właścicieli biur i klientów rynku nieruchomości. 300 zł / 60 min, online lub Trójmiasto.",
+    "Konsultacja strategiczna 1:1 z Sylwią Wróblewską dla pośredników, właścicieli biur i klientów rynku nieruchomości. 300 zł za 45 minut, online lub Trójmiasto.",
 };
 
 export default function KonsultacjePage() {
@@ -31,11 +31,11 @@ export default function KonsultacjePage() {
               Konsultacja 1:1
             </h1>
             <p className="mt-6 mx-auto max-w-xl text-base leading-8 text-muted sm:text-lg">
-              60 minut bezpośredniej rozmowy ze mną. Strategia sprzedaży, rynek off-market, marka osobista,
+              45 minut bezpośredniej rozmowy ze mną. Strategia sprzedaży, rynek off-market, marka osobista,
               negocjacje, proces pozyskania. Online lub w Trójmieście.
             </p>
             <p className="mt-6 font-mono text-sm text-foreground-soft">
-              300 zł · 60 min · online lub Trójmiasto
+              300 zł · 45 min · online lub Trójmiasto
             </p>
           </div>
         </section>
@@ -84,7 +84,7 @@ export default function KonsultacjePage() {
               </h2>
               <ul className="mt-6 space-y-3">
                 {[
-                  "60 minut bezpośredniej rozmowy ze mną — bez asystentów, bez automatów",
+                  "45 minut bezpośredniej rozmowy ze mną, bez asystentów i automatów",
                   "Krótkie podsumowanie mailowe najważniejszych ustaleń",
                   "Opcja kontynuacji w formie projektowej, jeśli temat tego wymaga",
                   "Format: Google Meet (online) lub spotkanie w Trójmieście",

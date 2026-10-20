@@ -1,4 +1,5 @@
 import { SubpageLayout } from "@/components/SubpageLayout";
+import { ContactForm } from "@/components/ContactForm";
 
 export const metadata = {
   title: "Kontakt · Sylwia Wróblewska",
@@ -82,6 +83,17 @@ export default function KontaktPage() {
           </div>
         </section>
 
+        {/* FORMULARZ */}
+        <section className="mt-16">
+          <span className="kicker">Formularz</span>
+          <h2 className="display-tight mt-5 text-3xl font-medium leading-[1.05] text-foreground sm:text-4xl">
+            Napisz <span className="italic text-fuchsia-700">tutaj.</span>
+          </h2>
+          <div className="mt-10">
+            <ContactForm />
+          </div>
+        </section>
+
         {/* BIURO */}
         <section className="mt-16">
           <div className="premium-panel rounded-[2rem] p-8 sm:p-12">
@@ -135,7 +147,7 @@ export default function KontaktPage() {
               Chcesz porozmawiać <span className="italic text-fuchsia-700">w cztery oczy?</span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-muted">
-              60 minut bezpośredniej rozmowy. Strategia sprzedaży, rynek off-market, marka osobista,
+              45 minut bezpośredniej rozmowy. Strategia sprzedaży, rynek off-market, marka osobista,
               negocjacje. Online lub w Trójmieście.
             </p>
             <a href="/konsultacje" className="btn-primary mt-8 inline-flex">
