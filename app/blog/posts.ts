@@ -10,6 +10,16 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "pieniadze-lubia-cisze",
+    title: "Pieniądze lubią ciszę. Iluzja lubi poklask.",
+    excerpt:
+      "Prawie 18 lat w nieruchomościach. Wystarczająco długo, żeby wiedzieć, jak bogactwo wygląda naprawdę, a jak w social mediach.",
+    date: "2026-12-03",
+    dateLabel: "3 grudnia 2026",
+    cover: "/images/blog/pieniadze-lubia-cisze.jpg",
+    coverAlt: "Pieniądze lubią ciszę. Iluzja lubi poklask. Uśmiechnięta Sylwia Wróblewska za liśćmi palmy.",
+  },
+  {
     slug: "czule-slowka",
     title: "Czułe słówka, czyli o randkowaniu z nieruchomościami",
     excerpt:
